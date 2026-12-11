@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(TsuicamUEVR CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# Static CRT: the DLL needs no Visual C++ Redistributable
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_library(TsuicamUEVR SHARED src/TsuicamUEVR.cpp)
+target_include_directories(TsuicamUEVR PRIVATE third_party)
+target_link_libraries(TsuicamUEVR PRIVATE d3d11)
+if(MINGW)
+  target_link_options(TsuicamUEVR PRIVATE -static -static-libgcc -static-libstdc++)
+  set_target_properties(TsuicamUEVR PROPERTIES PREFIX "")
+endif()
